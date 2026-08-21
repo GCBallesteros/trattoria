@@ -6,6 +6,7 @@ from .core import (
     ZeroFinderResult,
     LifetimeResult,
     PTUFile,
+    ArrayTTTR,
 )
 
 from trattoria_core import (
