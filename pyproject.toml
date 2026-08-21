@@ -12,7 +12,7 @@ repository = "https://github.com/GCBallesteros/trattoria"
 python = ">=3.12,<3.15"
 numpy = ">=2.5.2,<3"
 scipy = ">=1.18,<2"
-trattoria-core-arrays = { path = "../trattoria-core", develop = true }
+trattoria-core = { path = "../trattoria-core", develop = true }
 
 
 [tool.poetry.dev-dependencies]
