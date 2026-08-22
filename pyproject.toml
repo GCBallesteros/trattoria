@@ -1,18 +1,22 @@
 [tool.poetry]
-name = "trattoria"
+name = "trattoria-arrays"
 version = "0.4.0"
 description = "The fastest streaming algorithms for your TTTR data"
 authors = ["Guillem Ballesteros <dev+pypi@maxwellrules.com>"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/GCBallesteros/trattoria"
-repository = "https://github.com/GCBallesteros/trattoria"
+homepage = "https://github.com/zak489/trattoria-arrays"
+repository = "https://github.com/zak489/trattoria-arrays"
+packages = [
+    { include = "trattoria" }
+]
 
 [tool.poetry.dependencies]
 python = ">=3.12,<3.15"
 numpy = ">=2.5.2,<3"
 scipy = ">=1.18,<2"
-trattoria-core = { path = "../trattoria-core", develop = true }
+trattoria-core-arrays = "^0.5.1"
+#trattoria-core = { path = "../trattoria-core", develop = true }
 
 
 [tool.poetry.dev-dependencies]
