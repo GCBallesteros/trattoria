@@ -10,7 +10,8 @@ version is provided were it uses the fact that the sync channel is periodic and 
 - __Zero finder__: Given two uncorrelated channels (e.g. a laser behind a 50/50 splitter)
   compute the delay between the input channels.
 - __Lifetime__: Compute the lifetime histogram from a pulsed excitation experiment.
-, the *Trattoria-arrays* support  __Intensity time trace__ and __Second order autocorrelations__  functionality with raw timestamps in the form of two numpy arrays: 
+
+*Trattoria-arrays* support  __Intensity time trace__ and __Second order autocorrelations__  functionality with raw timestamps in the form of two numpy arrays: 
 1. Timestamps in the unit of ps
 2. Corresponding channel list
 
