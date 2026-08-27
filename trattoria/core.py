@@ -494,3 +494,120 @@ def fit_double_decay(t, y, tau, t0, max_value):
     x_opt = curve_fit(double_decay, t, y, p0=[tau, tau, t0, max_value])[0]
 
     return x_opt
+
+class ArrayTTTR:
+    """
+    TTTR dataset backed by timestamp/channel arrays.
+
+    timestamps_ps
+        1D timestamps in picoseconds.
+
+    channels
+        Channel corresponding to each timestamp.
+    """
+
+    def __init__(
+        self,
+        timestamps_ps,
+        channels,
+    ):
+        self.timestamps_ps = np.ascontiguousarray(
+            timestamps_ps,
+            dtype=np.uint64,
+        )
+
+        self.channels = np.ascontiguousarray(
+            channels,
+            dtype=np.int32,
+        )
+
+        if self.timestamps_ps.ndim != 1:
+            raise ValueError(
+                "timestamps_ps must be 1D."
+            )
+
+        if self.channels.ndim != 1:
+            raise ValueError(
+                "channels must be 1D."
+            )
+
+        if len(self.timestamps_ps) != len(self.channels):
+            raise ValueError(
+                "timestamps_ps and channels must have equal length."
+            )
+
+        if np.any(np.diff(self.timestamps_ps) < 0):
+            raise ValueError(
+                "timestamps must be chronologically sorted."
+            )
+
+
+    def timetrace(
+        self,
+        params,
+    ):
+        timetrace, recnum_trace = (
+            trattoria_core.timetrace_arrays(
+                self.timestamps_ps,
+                self.channels,
+                params,
+            )
+        )
+
+        t = (
+            np.arange(len(timetrace))
+            * params.resolution
+        )
+
+        return TimeTraceResult(
+            t=t,
+            tt=timetrace,
+            recnum=recnum_trace,
+        )
+
+
+    def g2(
+        self,
+        params,
+        mode="symmetric",
+    ):
+
+        if params.record_ranges is not None:
+
+            if isinstance(
+                params.record_ranges,
+                tuple,
+            ):
+                ranges = [
+                    params.record_ranges
+                ]
+            else:
+                ranges = params.record_ranges
+
+        else:
+            ranges = None
+
+
+        params_core = trattoria_core.G2Parameters(
+            channel_1=params.channel_1,
+            channel_2=params.channel_2,
+            correlation_window=(
+                params.correlation_window
+            ),
+            resolution=params.resolution,
+            record_ranges=ranges,
+        )
+
+
+        t, hist = trattoria_core.g2_arrays(
+            self.timestamps_ps,
+            self.channels,
+            params_core,
+            mode,
+        )
+
+
+        return G2Result(
+            t=t,
+            g2=hist,
+        )
